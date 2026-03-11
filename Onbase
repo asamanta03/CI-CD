@@ -1,0 +1,147 @@
+sudo apt update
+sudo apt install fontconfig openjdk-21-jre
+java -version
+-------------------------------------
+sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+sudo apt update
+sudo apt install jenkins
+----------------
+Eclipse Temurin Installer
+NodeJS
+Docker
+Docker Commons
+Docker Pipeline,
+Docker API
+docker-build-step
+Pipeline stage view
+========================
+
+Manage jenkins -> credentials
+click on global
+add credentials -> find -username with password ->dockerhub username -> dockerhub password
+ID- docker ->
+description -docker->
+create
+
+========================
+Go to manage Jenkins 🡪 tools and configure tools
+1-Java installation
+Add jdk 🡪
+name – jdk17
+🡪click on install automatically ->add installer🡪select install form adoptiam.net🡪verison java17.0.8.1+1
+2- nodejs installation
+Add nodejs🡪
+name – node16🡪 install automatically 🡪version nodejs 16.20.0
+3- docker installation
+Add docker 🡪
+name – docker
+🡪install automatically 🡪add installer 🡪download from docker.com🡪
+Click on apply & save i
+===========================================
+This session covered a comprehensive CI/CD implementation project for deploying a Starbucks Node.js application using Jenkins, Docker, and AWS. Here's the summary:
+
+Main Topics Covered:
+
+CI/CD Concepts: The instructor explained the difference between Continuous Delivery (requires manual approval) and Continuous Deployment (fully automated). Students were advised to mention "delivery" in interviews as 95% of companies use this approach.
+
+Why Node.js: Discussion on Node.js benefits including non-blocking architecture, scalability, faster I/O operations, and its use by major companies like Netflix, Uber, WhatsApp, and PayPal.
+
+Practical Implementation Steps:
+
+Created an AWS EC2 instance (Ubuntu, 2-4 CPU, 16-32GB RAM)
+Installed Jenkins and Java 21 on the VM
+Configured Jenkins with required plugins (Docker, Node.js, Eclipse Temurin)
+Set up Docker Hub credentials in Jenkins
+Configured tools (JDK 17, Node.js 16.20, Docker)
+Created CI pipeline to build and push Docker images
+Created CD pipeline to deploy the application
+Enabled port 8080 for Jenkins and 3000 for the application
+Key Learnings:
+
+Students forked the repository and modified Jenkins files with their Docker Hub account names
+Implemented upstream/downstream pipeline connection for automated deployment
+Discussed parameterized builds for deploying to different environments (dev/QA/prod)
+Covered scenarios for private repositories and remote server deployments
+Important Notes: The instructor emphasized that tomorrow's session will cover CI/CD with DevSecOps and will be more challenging, depending heavily on today's understanding.
+========================================================================
+Based on the meeting transcript, here are scenario-based interview questions and answers discussed during the CI/CD session:
+
+Scenario 1: Difference between Continuous Delivery and Continuous Deployment
+
+Q: What is the difference between continuous delivery and continuous deployment?
+
+A: Continuous delivery requires manual approval or manual intervention before deploying to production. Continuous deployment is completely automated with no manual intervention required. In interviews, you should say "delivery" as 95% of companies use this approach because it's safer and requires approvals from managers, production teams, or clients.
+
+Scenario 2: Private Docker Repository Access
+
+Q: If the Docker repository is private, how do you handle it in the pipeline?
+
+A: You need to add credentials in Jenkins. Use docker login with username and password in the CD pipeline. The credentials should be saved in Jenkins credential manager and referenced as variables in the pipeline script, not hardcoded.
+
+Scenario 3: Deploying to Remote Machines
+
+Q: How do you deploy applications to remote servers?
+
+A: Use SSH to connect to the remote machine. Provide the remote location IP address and use SSH credentials configured in Jenkins to deploy the application to different environments.
+
+Scenario 4: Multiple Environment Deployment
+
+Q: Do you need to create separate CD pipelines for dev, QA, and production environments?
+
+A: No. Use parameterized builds in Jenkins. Configure "build with parameter" option where you can select the target environment (dev/QA/prod) using choice parameters or radio buttons. Based on the selected environment, the pipeline deploys to the appropriate machine.
+
+Scenario 5: Application Not Working After Deployment
+
+Q: Your application is deployed but not accessible. What could be the problem?
+
+A: Check if the required port is open in the security group. Go to EC2 security groups, edit inbound rules, and add the application port (like 3000 for Node.js applications) allowing traffic from the internet.
+
+Scenario 6: Why Use Node.js
+
+Q: Why do companies use Node.js for their applications?
+
+A: Non-blocking architecture for faster input-output operations, handles thousands of real-time requests efficiently, highly scalable (horizontal and vertical), single language for front-end and back-
+===============================================================
+Based on the meeting transcript, here are the real-time Q&A topics covered in today's session:
+
+1. Region Selection for Deployment
+
+Question: In which region should we deploy our app and how to decide?
+Answer: Check latency from different AWS regions. Use the AWS latency test website to determine which data center provides the fastest response. The client will test and choose the region with lowest latency. For Indian clients, Mumbai/Hyderabad typically gives fastest response.
+2. Continuous Delivery vs Continuous Deployment
+
+Delivery: Manual approval required before deployment (95% of companies use this approach)
+Deployment: Fully automated without manual intervention (only 5% companies)
+Interview tip: Always mention "delivery" as it's safer and more common in real scenarios.
+3. Jenkins Parameterized Approach
+
+Used to choose deployment targets (dev/QA/prod environments)
+Configure using "This project is parameterized" option
+Options include: Choice parameter (dropdown), Boolean (checkbox), Credentials, File parameters
+Allows single CD pipeline to deploy to multiple environments based on selection
+4. React Application Build Process
+
+Question: Where is the build process written for React apps in CI/CD?
+Answer: Written in Jenkins file (declarative pipeline approach). NPM install handles dependencies, NPM build creates the build, and Docker builds the image from the Dockerfile.
+5. Private Docker Repository Access
+
+Add credentials in Jenkins for Docker login
+Use docker login command with username/password from Jenkins credentials
+For remote machine deployment, use SSH with credentials
+6. Why Node.js is Popular
+
+Non-blocking I/O architecture for faster processing
+Handles thousands of concurrent requests efficiently
+Single language for frontend and backend
+Used by: Netflix, PayPal, Uber, WhatsApp, LinkedIn, Walmart, NASA, etc.
+7. Multi-branch Pipeline
+
+Only 5-7% companies use multi-branch pipelines for microservices
+Majority use single branch approach
+These were the main real-time questions and answers discussed during the session.
+=========================================================
+
